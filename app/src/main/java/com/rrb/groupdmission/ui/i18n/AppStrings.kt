@@ -3,6 +3,7 @@ package com.rrb.groupdmission.ui.i18n
 import androidx.compose.runtime.staticCompositionLocalOf
 
 data class AppStrings(
+    val isBn: Boolean,
     val appTitle: String,
     val appSubtitle: String,
     val navHome: String,
@@ -43,9 +44,12 @@ data class AppStrings(
     val delete: String,
     val add: String,
     val offlineReady: String
-)
+) {
+    fun tr(en: String, bn: String): String = if (isBn) bn else en
+}
 
 val EnglishStrings = AppStrings(
+    isBn = false,
     appTitle = "GROUP D MISSION",
     appSubtitle = "Smart RRB Exam Preparation Tracker",
     navHome = "Home",
@@ -89,6 +93,7 @@ val EnglishStrings = AppStrings(
 )
 
 val BengaliStrings = AppStrings(
+    isBn = true,
     appTitle = "গ্রুপ ডি মিশন",
     appSubtitle = "স্মার্ট RRB পরীক্ষার প্রস্তুতি ট্র্যাকার",
     navHome = "হোম",

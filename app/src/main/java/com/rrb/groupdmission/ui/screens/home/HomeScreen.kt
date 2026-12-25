@@ -116,13 +116,13 @@ fun HomeScreen(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "${strings.studyStreak}: ${state.studyStreakDays} day(s)",
+                            text = "${strings.studyStreak}: ${state.studyStreakDays} ${strings.tr("day(s)", "দিন")}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "${strings.mockAverage}: ${"%.2f".format(state.mockTestAverageNet)} (${state.mockTestsTaken} tests)",
+                            text = "${strings.mockAverage}: ${"%.2f".format(state.mockTestAverageNet)} (${state.mockTestsTaken} ${strings.tr("tests", "টি টেস্ট")})",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -140,8 +140,8 @@ fun HomeScreen(
                 ) {
                     StatMetricTile(
                         label = strings.dailyStudyTime,
-                        value = "${state.dailyStudyMinutes}m",
-                        subtitle = "${strings.weeklyStudyHours}: ${"%.1f".format(state.weeklyStudyHours)}h",
+                        value = "${state.dailyStudyMinutes}${strings.tr("m", "মি")}",
+                        subtitle = "${strings.weeklyStudyHours}: ${"%.1f".format(state.weeklyStudyHours)}${strings.tr("h", "ঘ")}",
                         accent = EmeraldPrimary,
                         modifier = Modifier.weight(1f)
                     )
@@ -160,7 +160,7 @@ fun HomeScreen(
                     StatMetricTile(
                         label = strings.accuracy,
                         value = "${"%.1f".format(state.overallAccuracyPercent)}%",
-                        subtitle = "${state.totalCorrectMcqs}/${state.totalCorrectMcqs + state.totalIncorrectMcqs} attempts",
+                        subtitle = "${state.totalCorrectMcqs}/${state.totalCorrectMcqs + state.totalIncorrectMcqs} ${strings.tr("attempts", "চেষ্টা")}",
                         accent = EmeraldPrimary,
                         modifier = Modifier.weight(1f)
                     )
@@ -185,37 +185,37 @@ fun HomeScreen(
             ) {
                 AssistChip(
                     onClick = onNavigatePlanner,
-                    label = { Text("Study Timer & Plan") },
+                    label = { Text(strings.tr("Study Timer & Plan", "স্টাডি টাইমার ও রুটিন")) },
                     leadingIcon = { Icon(Icons.Default.PlayArrow, null) }
                 )
                 AssistChip(
                     onClick = onNavigateScienceMcq,
-                    label = { Text("Science MCQs") },
+                    label = { Text(strings.tr("Science MCQs", "বিজ্ঞান MCQ")) },
                     leadingIcon = { Icon(Icons.Default.Quiz, null) }
                 )
                 AssistChip(
                     onClick = onNavigateMockTest,
-                    label = { Text("CBT Mock Test") },
+                    label = { Text(strings.tr("CBT Mock Test", "CBT মক টেস্ট")) },
                     leadingIcon = { Icon(Icons.Default.CheckCircle, null) }
                 )
                 AssistChip(
                     onClick = onNavigateMistakeBook,
-                    label = { Text("Mistake Book") },
+                    label = { Text(strings.tr("Mistake Book", "ভুলের খাতা")) },
                     leadingIcon = { Icon(Icons.Default.ErrorOutline, null) }
                 )
                 AssistChip(
                     onClick = onNavigateAiMentor,
-                    label = { Text("AI Mentor") },
+                    label = { Text(strings.tr("AI Mentor", "AI মেন্টর")) },
                     leadingIcon = { Icon(Icons.Default.AutoAwesome, null) }
                 )
                 AssistChip(
                     onClick = onNavigateFormulas,
-                    label = { Text("Formulas") },
+                    label = { Text(strings.tr("Formulas", "সূত্র ব্যাংক")) },
                     leadingIcon = { Icon(Icons.Default.Functions, null) }
                 )
                 AssistChip(
                     onClick = onNavigatePet,
-                    label = { Text("PET Tracker") },
+                    label = { Text(strings.tr("PET Tracker", "PET ফিটনেস")) },
                     leadingIcon = { Icon(Icons.Default.DirectionsRun, null) }
                 )
             }
@@ -247,7 +247,7 @@ fun HomeScreen(
         item {
             SectionHeader(
                 title = strings.todaysTargets,
-                actionLabel = "Planner",
+                actionLabel = strings.tr("Planner", "প্ল্যানার"),
                 onActionClick = onNavigatePlanner
             )
         }
@@ -255,8 +255,11 @@ fun HomeScreen(
             item {
                 EmptyStateCard(
                     icon = Icons.Outlined.RadioButtonUnchecked,
-                    title = "No Targets for Today",
-                    message = "Open Study Planner to create tasks or generate a shift-based study schedule."
+                    title = strings.tr("No Targets for Today", "আজকের জন্য কোনো টার্গেট নেই"),
+                    message = strings.tr(
+                        "Open Study Planner to create tasks or generate a shift-based study schedule.",
+                        "টাস্ক যোগ করতে বা শিফট অনুযায়ী রুটিন বানাতে স্টাডি প্ল্যানার খুলুন।"
+                    )
                 )
             }
         } else {
@@ -297,16 +300,19 @@ fun HomeScreen(
         // Upcoming Revisions
         item {
             SectionHeader(
-                title = "${strings.upcomingRevisions} (${state.overdueRevisionsCount} overdue)",
-                actionLabel = "Open",
+                title = "${strings.upcomingRevisions} (${state.overdueRevisionsCount} ${strings.tr("overdue", "বকেয়া")})",
+                actionLabel = strings.tr("Open", "খুলুন"),
                 onActionClick = onNavigateRevision
             )
             Spacer(modifier = Modifier.height(6.dp))
             if (state.upcomingRevisions.isEmpty()) {
                 EmptyStateCard(
                     icon = Icons.Default.Schedule,
-                    title = "No Pending Revisions",
-                    message = "Revisions appear automatically as you practice chapters or schedule them manually."
+                    title = strings.tr("No Pending Revisions", "কোনো বাকি রিভিশন নেই"),
+                    message = strings.tr(
+                        "Revisions appear automatically as you practice chapters or schedule them manually.",
+                        "অধ্যায় অনুশীলন করলে বা ম্যানুয়ালি সেট করলে এখানে রিভিশন দেখাবে।"
+                    )
                 )
             } else {
                 AppCard {
@@ -343,7 +349,7 @@ fun HomeScreen(
             if (state.weakestChapters.isEmpty()) {
                 EmptyStateCard(
                     icon = Icons.Default.ErrorOutline,
-                    title = "No Weak Chapters Flagged",
+                    title = strings.tr("No Weak Chapters Flagged", "কোনো দুর্বল অধ্যায় চিহ্নিত হয়নি"),
                     message = strings.noDataYet
                 )
             } else {

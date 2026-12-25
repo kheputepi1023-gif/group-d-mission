@@ -99,7 +99,10 @@ fun RevisionHubScreen(
             item {
                 Text(strings.revisionEngineTitle, style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    text = "Spaced Repetition: D1 → D3 → D7 → D15 → D30 (auto-adjusted by accuracy)",
+                    text = strings.tr(
+                        "Spaced Repetition: D1 → D3 → D7 → D15 → D30 (auto-adjusted by accuracy)",
+                        "স্পেসড রিপিটেশন: D1 → D3 → D7 → D15 → D30 (সঠিকতা অনুযায়ী অটো অ্যাডজাস্ট হয়)"
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -111,19 +114,19 @@ fun RevisionHubScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     StatMetricTile(
-                        label = "Overdue",
+                        label = strings.tr("Overdue", "বকেয়া"),
                         value = "${state.overdueRevisions.size}",
                         accent = CoralError,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
-                        label = "Due Today",
+                        label = strings.tr("Due Today", "আজকের"),
                         value = "${state.dueTodayRevisions.size}",
                         accent = AmberWarning,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
-                        label = "Upcoming",
+                        label = strings.tr("Upcoming", "আসন্ন"),
                         value = "${state.upcomingRevisions.size}",
                         accent = SubtleBlue,
                         modifier = Modifier.weight(1f)
@@ -145,13 +148,16 @@ fun RevisionHubScreen(
                             Column {
                                 Text(strings.mistakeBookTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 Text(
-                                    text = "${state.mistakes.count { !it.isResolved }} active mistakes • ${state.repeatedMistakesCount} repeated",
+                                    text = strings.tr(
+                                        "${state.mistakes.count { !it.isResolved }} active mistakes • ${state.repeatedMistakesCount} repeated",
+                                        "${state.mistakes.count { !it.isResolved }}টি অ্যাক্টিভ ভুল • ${state.repeatedMistakesCount}টি বারবার হয়েছে"
+                                    ),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
-                        StatusPill(text = "Open", color = CoralError)
+                        StatusPill(text = strings.tr("Open", "খুলুন"), color = CoralError)
                     }
                 }
             }
@@ -199,8 +205,11 @@ fun RevisionHubScreen(
                 item {
                     EmptyStateCard(
                         icon = Icons.Default.EventAvailable,
-                        title = "No Active Revisions",
-                        message = "Tap + to schedule a chapter revision, or practice chapters to trigger spaced repetition."
+                        title = strings.tr("No Active Revisions", "কোনো বাকি রিভিশন নেই"),
+                        message = strings.tr(
+                            "Tap + to schedule a chapter revision, or practice chapters to trigger spaced repetition.",
+                            "অধ্যায়ের রিভিশন যোগ করতে + চাপুন অথবা অনুশীলন শুরু করুন।"
+                        )
                     )
                 }
             }

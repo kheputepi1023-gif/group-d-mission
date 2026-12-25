@@ -151,12 +151,18 @@ fun GkCurrentAffairsScreen(
             item {
                 AppCard {
                     Text(
-                        text = "13 Official GK & Current Affairs Categories",
+                        text = strings.tr(
+                            "13 Official GK & Current Affairs Categories",
+                            "১৩টি অফিসিয়াল সাধারণ জ্ঞান ও সাম্প্রতিক ঘটনাবলি বিভাগ"
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Current affairs items strictly display their stored publication date & source.",
+                        text = strings.tr(
+                            "Current affairs items strictly display their stored publication date & source.",
+                            "সাম্প্রতিক ঘটনাবলিতে প্রকাশের তারিখ ও সূত্র স্পষ্টভাবে দেখানো হয়।"
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -167,12 +173,12 @@ fun GkCurrentAffairsScreen(
                             enabled = filtered.isNotEmpty()
                         ) {
                             Icon(Icons.Default.PlayArrow, null)
-                            Text(" Quiz (${filtered.size})")
+                            Text(" ${strings.tr("Quiz", "কুইজ")} (${filtered.size})")
                         }
                         OutlinedButton(onClick = {
                             openDocLauncher.launch(arrayOf("text/*", "application/json", "*/*"))
                         }) {
-                            Text("Import File")
+                            Text(strings.tr("Import File", "ফাইল ইমপোর্ট"))
                         }
                     }
                 }

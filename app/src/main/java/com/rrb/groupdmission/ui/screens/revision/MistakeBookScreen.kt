@@ -119,10 +119,13 @@ fun MistakeBookScreen(
         ) {
             item {
                 AppCard {
-                    Text("Mistake Analytics & Revision Test", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(strings.tr("Mistake Analytics & Revision Test", "ভুলের বিশ্লেষণ ও রিভিশন টেস্ট"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Active: ${state.mistakes.count { !it.isResolved }} • Frequently Repeated (2+): ${state.repeatedMistakesCount}",
+                        text = strings.tr(
+                            "Active: ${state.mistakes.count { !it.isResolved }} • Frequently Repeated (2+): ${state.repeatedMistakesCount}",
+                            "অ্যাক্টিভ: ${state.mistakes.count { !it.isResolved }}টি • বারবার ভুল (২+): ${state.repeatedMistakesCount}টি"
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -132,7 +135,7 @@ fun MistakeBookScreen(
                         enabled = filtered.isNotEmpty()
                     ) {
                         Icon(Icons.Default.PlayArrow, null)
-                        Text(" Start Mistake Revision Test (${filtered.size})")
+                        Text(" ${strings.tr("Start Mistake Revision Test", "ভুলের রিভিশন টেস্ট শুরু")} (${filtered.size})")
                     }
                 }
             }
@@ -143,21 +146,21 @@ fun MistakeBookScreen(
                         FilterChip(
                             selected = repeatedOnly,
                             onClick = { repeatedOnly = !repeatedOnly },
-                            label = { Text("Repeated (2+)") }
+                            label = { Text(strings.tr("Repeated (2+)", "বারবার ভুল (২+)")) }
                         )
                     }
                     item {
                         FilterChip(
                             selected = showResolved,
                             onClick = { showResolved = !showResolved },
-                            label = { Text("Include Resolved") }
+                            label = { Text(strings.tr("Include Resolved", "সমাধানকৃতসহ")) }
                         )
                     }
                     items(MistakeCategory.entries) { cat ->
                         FilterChip(
                             selected = selectedCategory == cat,
                             onClick = { selectedCategory = if (selectedCategory == cat) null else cat },
-                            label = { Text("${cat.code}: ${cat.labelEn}") }
+                            label = { Text("${cat.code}: ${if (strings.isBn) cat.labelBn else cat.labelEn}") }
                         )
                     }
                 }
@@ -167,8 +170,11 @@ fun MistakeBookScreen(
                 item {
                     EmptyStateCard(
                         icon = Icons.Default.ErrorOutline,
-                        title = "No Mistakes Found",
-                        message = "Wrong answers in Science/GK MCQs or Mock Tests are logged automatically here."
+                        title = strings.tr("No Mistakes Found", "কোনো ভুল পাওয়া যায়নি"),
+                        message = strings.tr(
+                            "Wrong answers in Science/GK MCQs or Mock Tests are logged automatically here.",
+                            "বিজ্ঞান/GK MCQ বা মক টেস্টে ভুল উত্তর দিলে এখানে অটো সেভ হবে।"
+                        )
                     )
                 }
             } else {

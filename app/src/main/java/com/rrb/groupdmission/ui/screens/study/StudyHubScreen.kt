@@ -64,7 +64,10 @@ fun StudyHubScreen(
                 style = MaterialTheme.typography.headlineMedium
             )
             Text(
-                text = "$completedChapters / $totalChapters chapters mastered • $pendingGoals pending targets",
+                text = strings.tr(
+                    "$completedChapters / $totalChapters chapters mastered • $pendingGoals pending targets",
+                    "$completedChapters / $totalChapters টি অধ্যায় সম্পন্ন • $pendingGoals টি টার্গেট বাকি"
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -82,7 +85,7 @@ fun StudyHubScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Quick Study Timer",
+                            text = strings.tr("Quick Study Timer", "কুইক স্টাডি টাইমার"),
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
@@ -112,7 +115,10 @@ fun StudyHubScreen(
             HubNavCard(
                 icon = Icons.Default.MenuBook,
                 title = strings.syllabusTitle,
-                subtitle = "4 Subjects • $totalChapters official & custom chapters with strict completion checks",
+                subtitle = strings.tr(
+                    "4 Subjects • $totalChapters official & custom chapters with strict completion checks",
+                    "৪টি বিষয় • $totalChapters টি অফিসিয়াল ও কাস্টম অধ্যায়"
+                ),
                 badge = "${state.chapters.map { it.completionPercent }.average().takeIf { !it.isNaN() }?.toInt() ?: 0}%",
                 onClick = onOpenSyllabus
             )
@@ -121,8 +127,11 @@ fun StudyHubScreen(
             HubNavCard(
                 icon = Icons.Default.CalendarMonth,
                 title = strings.plannerTitle,
-                subtitle = "Daily/Weekly/Monthly targets, Morning/Evening/Night shifts, Calendar & Productivity",
-                badge = "$pendingGoals open",
+                subtitle = strings.tr(
+                    "Daily/Weekly/Monthly targets, Morning/Evening/Night shifts, Calendar & Productivity",
+                    "দৈনিক/সাপ্তাহিক/মাসিক টার্গেট, সকাল/বিকেল/রাত শিফট ও ক্যালেন্ডার"
+                ),
+                badge = "$pendingGoals ${strings.tr("open", "বাকি")}",
                 onClick = onOpenPlanner
             )
         }
@@ -130,8 +139,11 @@ fun StudyHubScreen(
             HubNavCard(
                 icon = Icons.Default.Calculate,
                 title = strings.mathTrackerTitle,
-                subtitle = "26 chapters • Accuracy, avg solving time, formula revision & PYQ progress",
-                badge = "${state.chapters.count { it.subjectId == "MATHEMATICS" }} ch",
+                subtitle = strings.tr(
+                    "26 chapters • Accuracy, avg solving time, formula revision & PYQ progress",
+                    "২৬টি অধ্যায় • সঠিকতা, গড় সময়, সূত্র রিভিশন ও PYQ অগ্রগতি"
+                ),
+                badge = "${state.chapters.count { it.subjectId == "MATHEMATICS" }} ${strings.tr("ch", "অধ্যায়")}",
                 onClick = onOpenMathTracker
             )
         }
@@ -139,8 +151,11 @@ fun StudyHubScreen(
             HubNavCard(
                 icon = Icons.Default.Psychology,
                 title = strings.reasoningTrackerTitle,
-                subtitle = "20 chapters • Chapter-wise statistics & practice history",
-                badge = "${state.chapters.count { it.subjectId == "REASONING" }} ch",
+                subtitle = strings.tr(
+                    "20 chapters • Chapter-wise statistics & practice history",
+                    "২০টি অধ্যায় • অধ্যায়ভিত্তিক পরিসংখ্যান ও অনুশীলনের ইতিহাস"
+                ),
+                badge = "${state.chapters.count { it.subjectId == "REASONING" }} ${strings.tr("ch", "অধ্যায়")}",
                 onClick = onOpenReasoningTracker
             )
         }
@@ -148,8 +163,11 @@ fun StudyHubScreen(
             HubNavCard(
                 icon = Icons.Default.Functions,
                 title = strings.formulaBankTitle,
-                subtitle = "7 searchable sections • Bookmarks, math symbols & Bengali notes",
-                badge = "${state.notes.size} notes",
+                subtitle = strings.tr(
+                    "7 searchable sections • Bookmarks, math symbols & Bengali notes",
+                    "৭টি সার্চযোগ্য বিভাগ • বুকমার্ক, গাণিতিক চিহ্ন ও বাংলা নোটস"
+                ),
+                badge = "${state.notes.size} ${strings.tr("notes", "নোটস")}",
                 onClick = onOpenFormulaBank
             )
         }

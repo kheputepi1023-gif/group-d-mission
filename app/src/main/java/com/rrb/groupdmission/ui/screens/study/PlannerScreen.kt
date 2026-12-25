@@ -138,7 +138,7 @@ fun PlannerScreen(
                 val mins = state.timerElapsedSeconds / 60
                 val secs = state.timerElapsedSeconds % 60
                 AppCard {
-                    Text("Live Study Timer", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(strings.tr("Live Study Timer", "লাইভ স্টাডি টাইমার"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(SubjectId.entries) { subj ->
@@ -164,14 +164,14 @@ fun PlannerScreen(
                             Button(onClick = onToggleTimer) {
                                 Icon(if (state.timerRunning) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(if (state.timerRunning) "Pause" else "Start")
+                                Text(if (state.timerRunning) strings.tr("Pause", "বিরতি") else strings.tr("Start", "শুরু"))
                             }
                             if (state.timerElapsedSeconds > 0) {
                                 Spacer(modifier = Modifier.width(8.dp))
                                 OutlinedButton(onClick = onStopAndSaveTimer) {
                                     Icon(Icons.Default.Stop, null)
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Save")
+                                    Text(strings.save)
                                 }
                             }
                         }
@@ -181,7 +181,7 @@ fun PlannerScreen(
 
             // 7-day Study Calendar strip
             item {
-                SectionHeader(title = "Study Calendar & Daily Report")
+                SectionHeader(title = strings.tr("Study Calendar & Daily Report", "স্টাডি ক্যালেন্ডার ও দৈনিক রিপোর্ট"))
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items((-3..3).map { today.plusDays(it.toLong()) }) { date ->
@@ -205,15 +205,18 @@ fun PlannerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column {
-                            Text("Report for $selectedDate", fontWeight = FontWeight.SemiBold)
+                            Text(strings.tr("Report for $selectedDate", "$selectedDate এর রিপোর্ট"), fontWeight = FontWeight.SemiBold)
                             Text(
-                                text = "Planned: ${dayPlannedMinutes}m • Actual Studied: ${dayActualMinutes}m",
+                                text = strings.tr(
+                                    "Planned: ${dayPlannedMinutes}m • Actual Studied: ${dayActualMinutes}m",
+                                    "পরিকল্পিত: ${dayPlannedMinutes} মি • প্রকৃত পড়া: ${dayActualMinutes} মি"
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         OutlinedButton(onClick = { showLogSessionDialog = true }) {
-                            Text("Log Time")
+                            Text(strings.tr("Log Time", "সময় যোগ"))
                         }
                     }
                 }
@@ -223,7 +226,7 @@ fun PlannerScreen(
             item {
                 AppCard {
                     Text(
-                        text = "Work-Shift Smart Schedule Generator",
+                        text = strings.tr("Work-Shift Smart Schedule Generator", "কাজের শিফট অনুযায়ী স্মার্ট রুটিন"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -231,9 +234,9 @@ fun PlannerScreen(
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(WorkShift.entries) { shift ->
                             val label = when (shift) {
-                                WorkShift.MORNING_SHIFT -> "Morning (7AM–3PM)"
-                                WorkShift.EVENING_SHIFT -> "Evening (3PM–11PM)"
-                                WorkShift.NIGHT_SHIFT -> "Night (11PM–7AM)"
+                                WorkShift.MORNING_SHIFT -> strings.tr("Morning (7AM–3PM)", "সকাল (৭টা–৩টা)")
+                                WorkShift.EVENING_SHIFT -> strings.tr("Evening (3PM–11PM)", "বিকেল (৩টা–১১টা)")
+                                WorkShift.NIGHT_SHIFT -> strings.tr("Night (11PM–7AM)", "রাত (১১টা–৭টা)")
                             }
                             FilterChip(
                                 selected = selectedShift == shift,
@@ -243,9 +246,9 @@ fun PlannerScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text("Target Study Hours: ${"%.1f".format(studyHours)}h/day")
+                    Text("${strings.tr("Target Study Hours", "দৈনিক পড়ার লক্ষ্য")}: ${"%.1f".format(studyHours)} ${strings.tr("h/day", "ঘণ্টা")}")
                     Slider(value = studyHours, onValueChange = { studyHours = it }, valueRange = 1f..8f, steps = 13)
-                    Text("Sleep Window: ${"%.1f".format(sleepHours)}h/day")
+                    Text("${strings.tr("Sleep Window", "ঘুমের সময়")}: ${"%.1f".format(sleepHours)} ${strings.tr("h/day", "ঘণ্টা")}")
                     Slider(value = sleepHours, onValueChange = { sleepHours = it }, valueRange = 6f..9.5f, steps = 6)
                     Button(
                         onClick = { onGenerateShiftSchedule(selectedDate, selectedShift, sleepHours, studyHours) },
@@ -253,7 +256,7 @@ fun PlannerScreen(
                     ) {
                         Icon(Icons.Default.AutoAwesome, null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Generate Realistic Schedule for $selectedDate")
+                        Text(strings.tr("Generate Realistic Schedule for $selectedDate", "$selectedDate এর জন্য রুটিন তৈরি করুন"))
                     }
                 }
             }

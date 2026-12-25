@@ -51,7 +51,10 @@ fun PracticeHubScreen(
         item {
             Text(text = strings.navPractice, style = MaterialTheme.typography.headlineMedium)
             Text(
-                text = "Total local question bank: ${state.questions.size} • Mock tests taken: ${state.mockResults.size}",
+                text = strings.tr(
+                    "Total local question bank: ${state.questions.size} • Mock tests taken: ${state.mockResults.size}",
+                    "মোট লোকাল প্রশ্ন ব্যাংক: ${state.questions.size}টি • মক টেস্ট দেওয়া হয়েছে: ${state.mockResults.size}টি"
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -63,16 +66,16 @@ fun PracticeHubScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 StatMetricTile(
-                    label = "Science Unique Solved",
+                    label = strings.tr("Science Unique Solved", "বিজ্ঞান ইউনিক সমাধান"),
                     value = "${state.scienceUniqueAttempted}/9000",
-                    subtitle = "${state.scienceBankCount} in bank",
+                    subtitle = "${state.scienceBankCount} ${strings.tr("in bank", "প্রশ্ন ব্যাংকে")}",
                     accent = EmeraldPrimary,
                     modifier = Modifier.weight(1f)
                 )
                 StatMetricTile(
-                    label = "Mock Avg Net Score",
+                    label = strings.tr("Mock Avg Net Score", "মক গড় নেট স্কোর"),
                     value = "${"%.2f".format(avgMock)}",
-                    subtitle = "${state.mockResults.size} tests",
+                    subtitle = "${state.mockResults.size} ${strings.tr("tests", "টি টেস্ট")}",
                     accent = SubtleBlue,
                     modifier = Modifier.weight(1f)
                 )
@@ -83,8 +86,11 @@ fun PracticeHubScreen(
             PracticeNavCard(
                 icon = Icons.Default.Biotech,
                 title = strings.scienceMcqTitle,
-                subtitle = "Physics, Chemistry & Biology • CSV/JSON import • First-time & repeated accuracy tracking",
-                badge = "${state.scienceBankCount} Qs",
+                subtitle = strings.tr(
+                    "Physics, Chemistry & Biology • CSV/JSON import • First-time & repeated accuracy tracking",
+                    "পদার্থ, রসায়ন ও জীববিজ্ঞান • CSV/JSON ইমপোর্ট • প্রথমবার ও রিপিট সঠিকতা ট্র্যাকিং"
+                ),
+                badge = "${state.scienceBankCount} Q",
                 onClick = onOpenScienceMcq
             )
         }
@@ -92,8 +98,11 @@ fun PracticeHubScreen(
             PracticeNavCard(
                 icon = Icons.Default.Public,
                 title = strings.gkCaTitle,
-                subtitle = "13 RRB GA categories • Dated Current Affairs with verified source • Manual & bulk import",
-                badge = "$gaCount Qs",
+                subtitle = strings.tr(
+                    "13 RRB GA categories • Dated Current Affairs with verified source • Manual & bulk import",
+                    "১৩টি RRB GK বিভাগ • তারিখ ও সূত্রসহ সাম্প্রতিক ঘটনাবলি • ম্যানুয়াল ও বাল্ক ইমপোর্ট"
+                ),
+                badge = "$gaCount Q",
                 onClick = onOpenGkCa
             )
         }
@@ -101,8 +110,11 @@ fun PracticeHubScreen(
             PracticeNavCard(
                 icon = Icons.Default.Assignment,
                 title = strings.mockTestsTitle,
-                subtitle = "Full CBT (100Q / 90m / -1/3), Subject, Chapter, PYQ & Custom tests + Score Chart",
-                badge = "${state.mockResults.size} done",
+                subtitle = strings.tr(
+                    "Full CBT (100Q / 90m / -1/3), Subject, Chapter, PYQ & Custom tests + Score Chart",
+                    "পূর্ণ CBT (১০০ প্রশ্ন / ৯০ মি / -১/৩), বিষয়, অধ্যায়, PYQ ও কাস্টম টেস্ট + গ্রাফ"
+                ),
+                badge = "${state.mockResults.size} ${strings.tr("done", "টি")}",
                 onClick = onOpenMockTest
             )
         }

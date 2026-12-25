@@ -139,19 +139,25 @@ fun MockTestScreen(
             item {
                 AppCard {
                     Text(
-                        text = "Full CBT Mock Test (RRB Pattern)",
+                        text = strings.tr("Full CBT Mock Test (RRB Pattern)", "পূর্ণ CBT মক টেস্ট (RRB প্যাটার্ন)"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Math: 25 • Reasoning: 30 • Science: 25 • GA: 20 (Total 100 Qs • 90 min • -1/3 Negative Marking)",
+                        text = strings.tr(
+                            "Math: 25 • Reasoning: 30 • Science: 25 • GA: 20 (Total 100 Qs • 90 min • -1/3 Negative Marking)",
+                            "গণিত: ২৫ • রিজনিং: ৩০ • বিজ্ঞান: ২৫ • GK: ২০ (মোট ১০০ প্রশ্ন • ৯০ মিনিট • -১/৩ নেগেটিভ)"
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Available local questions: ${state.questions.size} (Import more via Science/GK CSV/JSON for full 100Q sets).",
+                        text = strings.tr(
+                            "Available local questions: ${state.questions.size} (Import more via Science/GK CSV/JSON for full 100Q sets).",
+                            "লোকাল প্রশ্ন আছে: ${state.questions.size}টি (পূর্ণ ১০০ প্রশ্নের জন্য Science/GK থেকে CSV/JSON ইমপোর্ট করুন)।"
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = SubtleBlue
                     )
@@ -159,10 +165,10 @@ fun MockTestScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { onStartFullCbt(FullCbtConfig()) }) {
                             Icon(Icons.Default.PlayArrow, null)
-                            Text(" Start CBT")
+                            Text(strings.tr(" Start CBT", " CBT শুরু করুন"))
                         }
                         OutlinedButton(onClick = { showCustomDialog = true }) {
-                            Text("Custom / Chapter")
+                            Text(strings.tr("Custom / Chapter", "কাস্টম / অধ্যায়"))
                         }
                     }
                 }
@@ -170,7 +176,7 @@ fun MockTestScreen(
 
             // Quick Mode Launchers
             item {
-                SectionHeader(title = "Quick Test Modes")
+                SectionHeader(title = strings.tr("Quick Test Modes", "দ্রুত টেস্ট মোড"))
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(SubjectId.entries) { subj ->
@@ -213,7 +219,7 @@ fun MockTestScreen(
             // Score Improvement Chart
             if (state.mockResults.isNotEmpty()) {
                 item {
-                    SectionHeader(title = "Score Improvement Trend")
+                    SectionHeader(title = strings.tr("Score Improvement Trend", "স্কোর উন্নতির গ্রাফ"))
                     Spacer(modifier = Modifier.height(6.dp))
                     AppCard {
                         val chronological = state.mockResults.reversed()
@@ -225,13 +231,16 @@ fun MockTestScreen(
                 }
             }
 
-            item { SectionHeader(title = "Mock Test History (${state.mockResults.size})") }
+            item { SectionHeader(title = "${strings.tr("Mock Test History", "মক টেস্ট ইতিহাস")} (${state.mockResults.size})") }
             if (state.mockResults.isEmpty()) {
                 item {
                     EmptyStateCard(
                         icon = Icons.Default.Assessment,
-                        title = "No Mock Tests Recorded",
-                        message = "Complete a CBT, Subject, or PYQ mock test to view net scores and question-wise review."
+                        title = strings.tr("No Mock Tests Recorded", "কোনো মক টেস্ট রেকর্ড নেই"),
+                        message = strings.tr(
+                            "Complete a CBT, Subject, or PYQ mock test to view net scores and question-wise review.",
+                            "নেট স্কোর ও প্রশ্নভিত্তিক রিভিউ দেখতে একটি CBT, বিষয়ভিত্তিক বা PYQ মক টেস্ট দিন।"
+                        )
                     )
                 }
             } else {

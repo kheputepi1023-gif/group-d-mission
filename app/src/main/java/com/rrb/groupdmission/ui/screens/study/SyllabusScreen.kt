@@ -122,7 +122,7 @@ fun SyllabusScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp),
-                placeholder = { Text("Search chapters...") },
+                placeholder = { Text(strings.tr("Search chapters...", "অধ্যায় খুঁজুন...")) },
                 leadingIcon = { Icon(Icons.Default.Search, null) },
                 singleLine = true
             )
@@ -177,7 +177,7 @@ fun SyllabusScreen(
                         ) {
                             StatusPill(text = ch.status.name.replace('_', ' '), color = statusColor)
                             Text(
-                                text = "${ch.completionPercent}% • Practice ${ch.practicePercent}% • PYQ ${ch.pyqPercent}%",
+                                text = "${ch.completionPercent}% • ${strings.tr("Practice", "অনুশীলন")} ${ch.practicePercent}% • PYQ ${ch.pyqPercent}%",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -217,6 +217,7 @@ private fun ChapterEditorDialog(
     onDismiss: () -> Unit,
     onSave: (ChapterEntity) -> Unit
 ) {
+    val strings = LocalAppStrings.current
     var status by remember { mutableStateOf(chapter.status) }
     var conceptDone by remember { mutableStateOf(chapter.conceptCompleted) }
     var revisionDone by remember { mutableStateOf(chapter.revisionDone) }
@@ -227,13 +228,17 @@ private fun ChapterEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(chapter.nameEn) },
+        title = { Text(if (strings.isBn) chapter.nameBn else chapter.nameEn) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("Status (COMPLETED requires Concept, >=60% Practice, >=50% PYQ & Revision):",
+                Text(
+                    strings.tr(
+                        "Status (COMPLETED requires Concept, >=60% Practice, >=50% PYQ & Revision):",
+                        "স্ট্যাটাস (COMPLETED করতে কনসেপ্ট, ≥৬০% প্র্যাকটিস, ≥৫০% PYQ ও রিভিশন লাগবে):"
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -248,25 +253,25 @@ private fun ChapterEditorDialog(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = conceptDone, onCheckedChange = { conceptDone = it })
-                    Text("Concept Study Completed")
+                    Text(strings.tr("Concept Study Completed", "কনসেপ্ট পড়া সম্পন্ন"))
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = revisionDone, onCheckedChange = { revisionDone = it })
-                    Text("Revision Completed")
+                    Text(strings.tr("Revision Completed", "রিভিশন সম্পন্ন"))
                 }
-                Text("Practice Completion: $practicePct%")
+                Text("${strings.tr("Practice Completion", "অনুশীলন অগ্রগতি")}: $practicePct%")
                 Slider(
                     value = practicePct.toFloat(),
                     onValueChange = { practicePct = it.roundToInt() },
                     valueRange = 0f..100f
                 )
-                Text("PYQ Completion: $pyqPct%")
+                Text("${strings.tr("PYQ Completion", "PYQ অগ্রগতি")}: $pyqPct%")
                 Slider(
                     value = pyqPct.toFloat(),
                     onValueChange = { pyqPct = it.roundToInt() },
                     valueRange = 0f..100f
                 )
-                Text("Chapter Test Score: $testPct%")
+                Text("${strings.tr("Chapter Test Score", "অধ্যায় টেস্ট স্কোর")}: $testPct%")
                 Slider(
                     value = testPct.toFloat(),
                     onValueChange = { testPct = it.roundToInt() },
@@ -275,7 +280,7 @@ private fun ChapterEditorDialog(
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Personal Notes") },
+                    label = { Text(strings.tr("Personal Notes", "নিজস্ব নোটস")) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2
                 )
@@ -295,11 +300,11 @@ private fun ChapterEditorDialog(
                     )
                 )
             }) {
-                Text("Save")
+                Text(strings.save)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(strings.cancel) }
         }
     )
 }

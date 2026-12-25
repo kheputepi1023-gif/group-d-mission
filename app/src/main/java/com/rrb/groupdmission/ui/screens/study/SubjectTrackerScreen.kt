@@ -96,23 +96,23 @@ fun SubjectTrackerScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     StatMetricTile(
-                        label = "Questions Solved",
+                        label = strings.tr("Questions Solved", "সমাধান করা প্রশ্ন"),
                         value = "$totalSolved",
-                        subtitle = "$totalCorrect correct",
+                        subtitle = "$totalCorrect ${strings.tr("correct", "সঠিক")}",
                         accent = EmeraldPrimary,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
-                        label = "Overall Accuracy",
+                        label = strings.tr("Overall Accuracy", "সামগ্রিক সঠিকতা"),
                         value = "${"%.1f".format(totalAccuracy)}%",
-                        subtitle = "${chapters.size} chapters",
+                        subtitle = "${chapters.size} ${strings.tr("chapters", "অধ্যায়")}",
                         accent = SubtleBlue,
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
 
-            item { SectionHeader(title = "Chapter-wise Performance") }
+            item { SectionHeader(title = strings.tr("Chapter-wise Performance", "অধ্যায়ভিত্তিক পারফরম্যান্স")) }
 
             items(chapters, key = { it.id }) { ch ->
                 AppCard {
@@ -140,7 +140,7 @@ fun SubjectTrackerScreen(
                         }
                         OutlinedButton(onClick = { practiceTargetChapter = ch }) {
                             Icon(Icons.Default.AddCircleOutline, null)
-                            Text(" Log")
+                            Text(strings.tr(" Log", " লগ"))
                         }
                     }
 
@@ -157,7 +157,7 @@ fun SubjectTrackerScreen(
                                     checked = ch.formulaRevised,
                                     onCheckedChange = { onUpdateChapter(ch.copy(formulaRevised = it)) }
                                 )
-                                Text("Formula Revised", style = MaterialTheme.typography.labelMedium)
+                                Text(strings.tr("Formula Revised", "সূত্র রিভিশন হয়েছে"), style = MaterialTheme.typography.labelMedium)
                             }
                             StatusPill(
                                 text = "${ch.completionPercent}%",

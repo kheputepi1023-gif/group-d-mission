@@ -32,7 +32,7 @@ data class UserPreferences(
     val examTarget: String = "RRB Group D",
     val category: ExamCategory = ExamCategory.UR,
     val gender: UserGender = UserGender.MALE,
-    val languageCode: String = "en",
+    val languageCode: String = "bn",
     val isDarkTheme: Boolean = true,
     val dailyStudyHours: Float = 4.0f,
     val sleepHours: Float = 7.0f,
@@ -75,7 +75,7 @@ class UserPreferencesRepository(private val context: Context) {
                 ?: ExamCategory.UR,
             gender = prefs[Keys.GENDER]?.let { runCatching { UserGender.valueOf(it) }.getOrNull() }
                 ?: UserGender.MALE,
-            languageCode = prefs[Keys.LANGUAGE_CODE] ?: "en",
+            languageCode = prefs[Keys.LANGUAGE_CODE] ?: "bn",
             isDarkTheme = prefs[Keys.IS_DARK_THEME] ?: true,
             dailyStudyHours = prefs[Keys.DAILY_STUDY_HOURS] ?: 4.0f,
             sleepHours = prefs[Keys.SLEEP_HOURS] ?: 7.0f,

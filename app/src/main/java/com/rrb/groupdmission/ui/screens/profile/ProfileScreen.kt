@@ -168,7 +168,7 @@ fun ProfileScreen(
                                 )
                             }
                         }
-                        StatusPill(text = "Edit", color = SubtleBlue)
+                        StatusPill(text = strings.tr("Edit", "এডিট"), color = SubtleBlue)
                     }
                 }
             }
@@ -182,7 +182,10 @@ fun ProfileScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(strings.aiMentorTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Text(
-                                text = "Weak chapter detection, backlog plan & mock analysis (Gemini + Offline Fallback)",
+                                text = strings.tr(
+                                    "Weak chapter detection, backlog plan & mock analysis (Gemini + Offline Fallback)",
+                                    "দুর্বল অধ্যায় শনাক্তকরণ, ব্যাকলগ প্ল্যান ও মক বিশ্লেষণ (Gemini + অফলাইন মেন্টর)"
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -198,7 +201,10 @@ fun ProfileScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(strings.petTrackerTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Text(
-                                text = "1000m run timing, strength log & official RRB Group D PET norms",
+                                text = strings.tr(
+                                    "1000m run timing, strength log & official RRB Group D PET norms",
+                                    "১০০০ মিটার দৌড়ের সময়, স্ট্রেংথ লগ ও অফিসিয়াল RRB Group D PET নিয়ম"
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -210,20 +216,20 @@ fun ProfileScreen(
             // Theme & Language
             item {
                 AppCard {
-                    Text("Appearance & Language", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(strings.tr("Appearance & Language", "থিম ও ভাষা"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Premium Dark Theme")
+                        Text(strings.tr("Premium Dark Theme", "প্রিমিয়াম ডার্ক থিম"))
                         Switch(checked = prefs.isDarkTheme, onCheckedChange = onSetDarkTheme)
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = prefs.languageCode == "en", onClick = { onSetLanguage("en") }, label = { Text("English") })
                         FilterChip(selected = prefs.languageCode == "bn", onClick = { onSetLanguage("bn") }, label = { Text("বাংলা (Bengali)") })
+                        FilterChip(selected = prefs.languageCode == "en", onClick = { onSetLanguage("en") }, label = { Text("English") })
                     }
                 }
             }
@@ -240,15 +246,22 @@ fun ProfileScreen(
                             Icon(Icons.Default.Key, null, tint = EmeraldPrimary)
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
-                                Text("Gemini API Key (AI Mentor)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text(strings.tr("Gemini API Key (AI Mentor)", "Gemini API Key (AI মেন্টর)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 Text(
-                                    text = if (prefs.hasGeminiKey) "Configured (Encrypted via AndroidKeyStore)" else "Not set (Offline Mentor active)",
+                                    text = if (prefs.hasGeminiKey) {
+                                        strings.tr("Configured (Encrypted via AndroidKeyStore)", "সেট করা আছে (AndroidKeyStore এনক্রিপ্টেড)")
+                                    } else {
+                                        strings.tr("Not set (Offline Mentor active)", "সেট করা নেই (অফলাইন মেন্টর সক্রিয়)")
+                                    },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
-                        StatusPill(text = if (prefs.hasGeminiKey) "Secured" else "Set Key", color = EmeraldPrimary)
+                        StatusPill(
+                            text = if (prefs.hasGeminiKey) strings.tr("Secured", "সুরক্ষিত") else strings.tr("Set Key", "Key সেট করুন"),
+                            color = EmeraldPrimary
+                        )
                     }
                 }
             }
@@ -263,37 +276,37 @@ fun ProfileScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Notifications, null, tint = SubtleBlue)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Notifications & WorkManager Alerts", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(strings.tr("Notifications & WorkManager Alerts", "নোটিফিকেশন ও রিমাইন্ডার"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     if (!hasPerm && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         OutlinedButton(onClick = { notificationPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
-                            Text("Grant Notification Permission")
+                            Text(strings.tr("Grant Notification Permission", "নোটিফিকেশন অনুমতি দিন"))
                         }
                     }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Text("Enable Reminders")
+                        Text(strings.tr("Enable Reminders", "রিমাইন্ডার চালু করুন"))
                         Switch(
                             checked = prefs.notificationsEnabled,
                             onCheckedChange = { onUpdateNotifications(it, prefs.dailyReminderEnabled, prefs.revisionReminderEnabled, prefs.mockReminderEnabled, prefs.syllabusReminderEnabled) }
                         )
                     }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Text("Daily Study Targets")
+                        Text(strings.tr("Daily Study Targets", "দৈনিক পড়ার টার্গেট"))
                         Switch(
                             checked = prefs.dailyReminderEnabled,
                             onCheckedChange = { onUpdateNotifications(prefs.notificationsEnabled, it, prefs.revisionReminderEnabled, prefs.mockReminderEnabled, prefs.syllabusReminderEnabled) }
                         )
                     }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Text("Overdue & Due Revisions")
+                        Text(strings.tr("Overdue & Due Revisions", "বকেয়া ও আজকের রিভিশন"))
                         Switch(
                             checked = prefs.revisionReminderEnabled,
                             onCheckedChange = { onUpdateNotifications(prefs.notificationsEnabled, prefs.dailyReminderEnabled, it, prefs.mockReminderEnabled, prefs.syllabusReminderEnabled) }
                         )
                     }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Text("Weekly Mock Test & Syllabus")
+                        Text(strings.tr("Weekly Mock Test & Syllabus", "সাপ্তাহিক মক টেস্ট ও সিলেবাস"))
                         Switch(
                             checked = prefs.mockReminderEnabled,
                             onCheckedChange = { onUpdateNotifications(prefs.notificationsEnabled, prefs.dailyReminderEnabled, prefs.revisionReminderEnabled, it, it) }
@@ -306,7 +319,7 @@ fun ProfileScreen(
                             ReminderScheduler.triggerImmediateCheck(context)
                         }
                     }) {
-                        Text("Run Reminder Check Now")
+                        Text(strings.tr("Run Reminder Check Now", "এখনই রিমাইন্ডার চেক করুন"))
                     }
                 }
             }
@@ -317,7 +330,7 @@ fun ProfileScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Backup, null, tint = EmeraldPrimary)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Data Backup, Restore & CSV Export", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(strings.tr("Data Backup, Restore & CSV Export", "ডেটা ব্যাকআপ, রিস্টোর ও CSV এক্সপোর্ট"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -329,11 +342,11 @@ fun ProfileScreen(
                                 }
                             },
                             modifier = Modifier.weight(1f)
-                        ) { Text("JSON Backup") }
+                        ) { Text(strings.tr("JSON Backup", "JSON ব্যাকআপ")) }
                         OutlinedButton(
                             onClick = { restoreDocumentLauncher.launch(arrayOf("application/json", "text/*", "*/*")) },
                             modifier = Modifier.weight(1f)
-                        ) { Text("JSON Restore") }
+                        ) { Text(strings.tr("JSON Restore", "JSON রিস্টোর")) }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

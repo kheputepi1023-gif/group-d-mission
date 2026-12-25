@@ -166,7 +166,7 @@ fun ScienceMcqScreen(
             // 9000 Target Tracker Card
             item {
                 AppCard {
-                    Text("9,000 Science Question Target", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(strings.tr("9,000 Science Question Target", "৯,০০০ বিজ্ঞান প্রশ্নের লক্ষ্য"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
                     LinearProgressIndicator(
                         progress = { (uniqueAttempted / 9000f).coerceIn(0f, 1f) },
@@ -174,11 +174,17 @@ fun ScienceMcqScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Bank: ${scienceQuestions.size} • Unique Attempted: $uniqueAttempted / 9000 • Mastered: $masteredCount",
+                        text = strings.tr(
+                            "Bank: ${scienceQuestions.size} • Unique Attempted: $uniqueAttempted / 9000 • Mastered: $masteredCount",
+                            "ব্যাংক: ${scienceQuestions.size} • ইউনিক সমাধান: $uniqueAttempted / ৯০০০ • আয়ত্ত: $masteredCount"
+                        ),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "First-time correct: $firstTimeCorrect • Total attempts (incl. repeats): $totalAttempts",
+                        text = strings.tr(
+                            "First-time correct: $firstTimeCorrect • Total attempts (incl. repeats): $totalAttempts",
+                            "প্রথমবারেই সঠিক: $firstTimeCorrect • মোট চেষ্টা (রিপিটসহ): $totalAttempts"
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -190,12 +196,12 @@ fun ScienceMcqScreen(
                         ) {
                             Icon(Icons.Default.PlayArrow, null)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Practice (${filtered.size})")
+                            Text("${strings.tr("Practice", "অনুশীলন")} (${filtered.size})")
                         }
                         OutlinedButton(onClick = {
                             openDocLauncher.launch(arrayOf("text/*", "application/json", "*/*"))
                         }) {
-                            Text("Import File")
+                            Text(strings.tr("Import File", "ফাইল ইমপোর্ট"))
                         }
                     }
                 }
@@ -318,6 +324,7 @@ fun InteractiveMcqRunner(
     onSubmitAttempt: (QuestionEntity, Int, Int, MistakeCategory) -> Unit,
     onToggleBookmark: (QuestionEntity) -> Unit
 ) {
+    val strings = LocalAppStrings.current
     var index by remember { mutableIntStateOf(0) }
     var selectedOpt by remember(index) { mutableStateOf<Int?>(null) }
     var submitted by remember(index) { mutableStateOf(false) }
@@ -404,13 +411,14 @@ fun InteractiveMcqRunner(
                     enabled = selectedOpt != null,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Check Answer")
+                    Text(strings.tr("Check Answer", "উত্তর যাচাই করুন"))
                 }
             } else {
                 val correct = selectedOpt == q.correctOption
                 AppCard {
                     Text(
-                        text = if (correct) "Correct! Well done." else "Incorrect — Logged to Smart Mistake Book",
+                        text = if (correct) strings.tr("Correct! Well done.", "সঠিক উত্তর! দারুণ।")
+                        else strings.tr("Incorrect — Logged to Smart Mistake Book", "ভুল উত্তর — ভুলের খাতায় সেভ হয়েছে"),
                         color = if (correct) EmeraldPrimary else CoralError,
                         fontWeight = FontWeight.Bold
                     )
@@ -420,13 +428,13 @@ fun InteractiveMcqRunner(
                     }
                     if (!correct) {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("Tag mistake type for future review:", style = MaterialTheme.typography.labelMedium)
+                        Text(strings.tr("Tag mistake type for future review:", "ভুলের ধরন চিহ্নিত করুন:"), style = MaterialTheme.typography.labelMedium)
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             items(MistakeCategory.entries) { cat ->
                                 FilterChip(
                                     selected = mistakeCategory == cat,
                                     onClick = { mistakeCategory = cat },
-                                    label = { Text("${cat.code}: ${cat.labelEn}") }
+                                    label = { Text("${cat.code}: ${if (strings.isBn) cat.labelBn else cat.labelEn}") }
                                 )
                             }
                         }
@@ -439,13 +447,13 @@ fun InteractiveMcqRunner(
                     OutlinedButton(
                         onClick = { if (index > 0) index-- },
                         enabled = index > 0
-                    ) { Text("Previous") }
+                    ) { Text(strings.tr("Previous", "আগেরটি")) }
                     Button(
                         onClick = {
                             if (index < questions.lastIndex) index++ else onBack()
                         }
                     ) {
-                        Text(if (index < questions.lastIndex) "Next Question" else "Finish")
+                        Text(if (index < questions.lastIndex) strings.tr("Next Question", "পরবর্তী প্রশ্ন") else strings.tr("Finish", "শেষ করুন"))
                     }
                 }
             }

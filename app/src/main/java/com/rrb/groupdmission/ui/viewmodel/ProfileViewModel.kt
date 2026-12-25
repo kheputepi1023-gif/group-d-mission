@@ -249,23 +249,34 @@ class ProfileViewModel(
         mentorLoading.value = true
 
         viewModelScope.launch {
+            val isBn = prefs.languageCode == "bn"
             val apiKey = preferencesRepository.getDecryptedGeminiApiKey()
             val reply: Pair<String, String> = if (apiKey.isNotBlank()) {
-                val contextPrompt = OfflineMentorEngine.buildPromptContext(snapshot, question)
+                val contextPrompt = OfflineMentorEngine.buildPromptContext(snapshot, question, isBn)
                 when (val res = geminiClient.generateMentorGuidance(
                     apiKey = apiKey,
                     model = prefs.geminiModel,
-                    systemInstruction = "You are a factual, supportive RRB Group D study mentor. Only cite numbers present in the user's real database snapshot.",
+                    systemInstruction = if (isBn) {
+                        "You are a factual, supportive RRB Group D study mentor. Always respond in natural Bengali (বাংলা). Only cite numbers present in the user's real database snapshot."
+                    } else {
+                        "You are a factual, supportive RRB Group D study mentor. Only cite numbers present in the user's real database snapshot."
+                    },
                     userPrompt = contextPrompt
                 )) {
                     is GeminiResult.Success -> res.text to "Gemini AI (${prefs.geminiModel})"
                     is GeminiResult.Failure -> {
-                        val fallback = OfflineMentorEngine.generateOfflineAdvice(snapshot, question)
-                        "Gemini unavailable (${res.reason}). Switched to Offline Mentor:\n\n$fallback" to "Offline Fallback"
+                        val fallback = OfflineMentorEngine.generateOfflineAdvice(snapshot, question, isBn)
+                        val prefix = if (isBn) {
+                            "Gemini পাওয়া যায়নি (${res.reason})। অফলাইন মেন্টরে সুইচ করা হয়েছে:\n\n"
+                        } else {
+                            "Gemini unavailable (${res.reason}). Switched to Offline Mentor:\n\n"
+                        }
+                        "$prefix$fallback" to if (isBn) "অফলাইন ফ্যালব্যাক" else "Offline Fallback"
                     }
                 }
             } else {
-                OfflineMentorEngine.generateOfflineAdvice(snapshot, question) to "Offline Mentor (No API Key)"
+                OfflineMentorEngine.generateOfflineAdvice(snapshot, question, isBn) to
+                    if (isBn) "অফলাইন মেন্টর (API Key নেই)" else "Offline Mentor (No API Key)"
             }
 
             mentorMessages.value = mentorMessages.value + MentorChatEntry(

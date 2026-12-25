@@ -64,7 +64,7 @@ fun PetTrackerScreen(
     onClearMessage: () -> Unit
 ) {
     val strings = LocalAppStrings.current
-    val req = PetStandards.getRequirement(state.preferences.gender, state.preferences.category)
+    val req = PetStandards.getRequirement(state.preferences.gender, state.preferences.category, strings.isBn)
     var showAddDialog by remember { mutableStateOf(false) }
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -101,13 +101,16 @@ fun PetTrackerScreen(
             item {
                 AppCard {
                     Text(
-                        text = "Official RRB Group D PET (${req.genderLabel} / ${state.preferences.category.name})",
+                        text = strings.tr(
+                            "Official RRB Group D PET (${req.genderLabel} / ${state.preferences.category.name})",
+                            "অফিসিয়াল RRB Group D PET নিয়ম (${req.genderLabel} / ${state.preferences.category.name})"
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text("• Weight Carry: ${req.weightCarryRequirement}", style = MaterialTheme.typography.bodyMedium)
-                    Text("• Running: ${req.runRequirement}", style = MaterialTheme.typography.bodyMedium)
+                    Text("• ${strings.tr("Weight Carry", "ওজন বহন")}: ${req.weightCarryRequirement}", style = MaterialTheme.typography.bodyMedium)
+                    Text("• ${strings.tr("Running", "দৌড়")}: ${req.runRequirement}", style = MaterialTheme.typography.bodyMedium)
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = req.exemptionNote,
@@ -123,29 +126,32 @@ fun PetTrackerScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     StatMetricTile(
-                        label = "Best 1000m Pace",
+                        label = strings.tr("Best 1000m Pace", "সেরা ১০০০ মিটার সময়"),
                         value = best1000m?.let { PetStandards.formatDuration(it) } ?: "--:--",
-                        subtitle = "Target: ${PetStandards.formatDuration(req.targetRunSeconds)}",
+                        subtitle = "${strings.tr("Target", "লক্ষ্য")}: ${PetStandards.formatDuration(req.targetRunSeconds)}",
                         accent = if (best1000m != null && best1000m <= req.targetRunSeconds) EmeraldPrimary else AmberWarning,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
-                        label = "Weekly Run Distance",
+                        label = strings.tr("Weekly Run Distance", "সাপ্তাহিক দৌড় দূরত্ব"),
                         value = "${"%.2f".format(weeklyDistance / 1000f)} km",
-                        subtitle = "${runs.size} total runs",
+                        subtitle = "${runs.size} ${strings.tr("total runs", "টি দৌড়")}",
                         accent = SubtleBlue,
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
 
-            item { SectionHeader(title = "Workout & Run History") }
+            item { SectionHeader(title = strings.tr("Workout & Run History", "দৌড় ও ওয়ার্কআউট ইতিহাস")) }
             if (state.fitnessRecords.isEmpty()) {
                 item {
                     EmptyStateCard(
                         icon = Icons.Default.DirectionsRun,
-                        title = "No Workouts Logged Yet",
-                        message = "Tap + to log a 1000m run, weight-carry strength drill, or rest day."
+                        title = strings.tr("No Workouts Logged Yet", "এখনো কোনো ওয়ার্কআউট লগ করা হয়নি"),
+                        message = strings.tr(
+                            "Tap + to log a 1000m run, weight-carry strength drill, or rest day.",
+                            "১০০০ মিটার দৌড়, ওজন বহন বা বিশ্রামের দিন যোগ করতে + চাপুন।"
+                        )
                     )
                 }
             } else {

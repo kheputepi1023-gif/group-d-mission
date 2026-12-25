@@ -21,25 +21,53 @@ object PetStandards {
     const val MALE_1000M_TARGET_SECONDS = 4 * 60 + 15 // 255s
     const val FEMALE_1000M_TARGET_SECONDS = 5 * 60 + 40 // 340s
 
-    fun getRequirement(gender: UserGender, category: ExamCategory): OfficialPetRequirement {
-        val pwbdNote = if (category == ExamCategory.PWBD) {
-            "PwBD candidates are generally exempted from PET per official RRB CEN notifications; confirm your specific CEN clause."
+    fun getRequirement(
+        gender: UserGender,
+        category: ExamCategory,
+        isBengali: Boolean = false
+    ): OfficialPetRequirement {
+        val pwbdNote = if (isBengali) {
+            if (category == ExamCategory.PWBD) {
+                "সরকারি RRB CEN বিজ্ঞপ্তি অনুযায়ী PwBD প্রার্থীরা সাধারণত PET থেকে অব্যাহতি পান; আপনার নির্দিষ্ট বিজ্ঞপ্তি যাচাই করুন।"
+            } else {
+                "UR, OBC, SC, ST এবং EWS সকল বিভাগের জন্য একই সরকারি PET নিয়ম প্রযোজ্য (প্রতিটি ইভেন্টে ১টি সুযোগ)।"
+            }
         } else {
-            "Standard PET norms apply across UR, OBC, SC, ST, and EWS categories (1 chance only for each test)."
+            if (category == ExamCategory.PWBD) {
+                "PwBD candidates are generally exempted from PET per official RRB CEN notifications; confirm your specific CEN clause."
+            } else {
+                "Standard PET norms apply across UR, OBC, SC, ST, and EWS categories (1 chance only for each test)."
+            }
         }
 
         return when (gender) {
             UserGender.MALE -> OfficialPetRequirement(
-                genderLabel = "Male",
-                weightCarryRequirement = "Lift and carry 35 kg for 100 meters in 2 minutes (without putting weight down).",
-                runRequirement = "Run 1000 meters in 4 minutes 15 seconds (255 seconds).",
+                genderLabel = if (isBengali) "পুরুষ" else "Male",
+                weightCarryRequirement = if (isBengali) {
+                    "৩৫ কেজি ওজন তুলে ১০০ মিটার দূরত্ব ২ মিনিটে অতিক্রম করতে হবে (ওজন না নামিয়ে)।"
+                } else {
+                    "Lift and carry 35 kg for 100 meters in 2 minutes (without putting weight down)."
+                },
+                runRequirement = if (isBengali) {
+                    "১০০০ মিটার দৌড় ৪ মিনিট ১৫ সেকেন্ডে (২৫৫ সেকেন্ড) সম্পন্ন করতে হবে।"
+                } else {
+                    "Run 1000 meters in 4 minutes 15 seconds (255 seconds)."
+                },
                 targetRunSeconds = MALE_1000M_TARGET_SECONDS,
                 exemptionNote = pwbdNote
             )
             UserGender.FEMALE -> OfficialPetRequirement(
-                genderLabel = "Female",
-                weightCarryRequirement = "Lift and carry 20 kg for 100 meters in 2 minutes (without putting weight down).",
-                runRequirement = "Run 1000 meters in 5 minutes 40 seconds (340 seconds).",
+                genderLabel = if (isBengali) "মহিলা" else "Female",
+                weightCarryRequirement = if (isBengali) {
+                    "২০ কেজি ওজন তুলে ১০০ মিটার দূরত্ব ২ মিনিটে অতিক্রম করতে হবে (ওজন না নামিয়ে)।"
+                } else {
+                    "Lift and carry 20 kg for 100 meters in 2 minutes (without putting weight down)."
+                },
+                runRequirement = if (isBengali) {
+                    "১০০০ মিটার দৌড় ৫ মিনিট ৪০ সেকেন্ডে (৩৪০ সেকেন্ড) সম্পন্ন করতে হবে।"
+                } else {
+                    "Run 1000 meters in 5 minutes 40 seconds (340 seconds)."
+                },
                 targetRunSeconds = FEMALE_1000M_TARGET_SECONDS,
                 exemptionNote = pwbdNote
             )

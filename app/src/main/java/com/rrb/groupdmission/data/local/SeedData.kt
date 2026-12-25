@@ -801,6 +801,76 @@ object SeedData {
             difficulty = DifficultyLevel.EASY,
             source = "Static GK",
             isPyq = true
+        ),
+
+        // --- BENGALI MEDIUM STARTER QUESTIONS ---
+        QuestionEntity(
+            uniqueId = "SCI-BN-001",
+            subjectId = SubjectId.SCIENCE.code,
+            subCategory = "Physics",
+            chapterId = "sci_phy_2",
+            chapterName = "বল ও গতির সূত্র",
+            questionText = "বলের (Force) SI একক কী?",
+            optionA = "জুল",
+            optionB = "নিউটন",
+            optionC = "ওয়াট",
+            optionD = "পাস্কাল",
+            correctOption = 1,
+            explanation = "বলের SI একক নিউটন (N), যেখানে 1 N = 1 kg·m/s²।",
+            difficulty = DifficultyLevel.EASY,
+            source = "NCERT বাংলা",
+            isPyq = true
+        ),
+        QuestionEntity(
+            uniqueId = "SCI-BN-002",
+            subjectId = SubjectId.SCIENCE.code,
+            subCategory = "Biology",
+            chapterId = "sci_bio_2",
+            chapterName = "মানবদেহের তন্ত্র",
+            questionText = "মানবদেহের কোন অঙ্গ পিত্তরস (Bile) উৎপাদন করে?",
+            optionA = "অগ্ন্যাশয়",
+            optionB = "যকৃত (Liver)",
+            optionC = "প্লীহা",
+            optionD = "পাকস্থলী",
+            correctOption = 1,
+            explanation = "যকৃত (Liver) পিত্তরস উৎপাদন করে যা পিত্তথলিতে জমা থাকে এবং চর্বি পরিপাকে সাহায্য করে।",
+            difficulty = DifficultyLevel.EASY,
+            source = "NCERT বাংলা",
+            isPyq = true
+        ),
+        QuestionEntity(
+            uniqueId = "MATH-BN-001",
+            subjectId = SubjectId.MATHEMATICS.code,
+            subCategory = "Mathematics",
+            chapterId = "math_9",
+            chapterName = "লাভ ও ক্ষতি",
+            questionText = "একটি দ্রব্য ₹৪০০ টাকায় কিনে ₹৪৮০ টাকায় বিক্রি করলে শতকরা লাভ কত?",
+            optionA = "১৫%",
+            optionB = "২০%",
+            optionC = "২৫%",
+            optionD = "১৮%",
+            correctOption = 1,
+            explanation = "লাভ = ৮০ টাকা। শতকরা লাভ = (৮০ / ৪০০) × ১০০ = ২০%।",
+            difficulty = DifficultyLevel.EASY,
+            source = "RRB বাংলা অনুশীলন",
+            isPyq = false
+        ),
+        QuestionEntity(
+            uniqueId = "GA-BN-001",
+            subjectId = SubjectId.GENERAL_AWARENESS.code,
+            subCategory = "Railway GK",
+            chapterId = "ga_12",
+            chapterName = "রেলওয়ে সাধারণ জ্ঞান",
+            questionText = "ভারতে প্রথম যাত্রীবাহী রেল কবে চালু হয়েছিল?",
+            optionA = "১৬ এপ্রিল ১৮৫৩",
+            optionB = "১৫ আগস্ট ১৮৫৪",
+            optionC = "১০ মে ১৮৫৭",
+            optionD = "১ জানুয়ারি ১৮৫০",
+            correctOption = 0,
+            explanation = "ভারতে প্রথম যাত্রীবাহী রেল ১৬ এপ্রিল ১৮৫৩ সালে বোম্বে (বোরি বন্দর) থেকে থানে পর্যন্ত ৩৪ কিমি পথে চালু হয়।",
+            difficulty = DifficultyLevel.EASY,
+            source = "Indian Railways GK",
+            isPyq = true
         )
     )
 }

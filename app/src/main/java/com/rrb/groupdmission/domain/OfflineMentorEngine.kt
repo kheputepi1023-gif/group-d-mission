@@ -30,7 +30,11 @@ data class MentorAnalyticsSnapshot(
 
 object OfflineMentorEngine {
 
-    fun buildPromptContext(snapshot: MentorAnalyticsSnapshot, userQuestion: String): String {
+    fun buildPromptContext(
+        snapshot: MentorAnalyticsSnapshot,
+        userQuestion: String,
+        isBengali: Boolean = false
+    ): String {
         val weakText = if (snapshot.weakestChapters.isEmpty()) {
             "None recorded yet (no chapter practice data logged yet)."
         } else {
@@ -62,14 +66,19 @@ object OfflineMentorEngine {
             USER REQUEST:
             $userQuestion
 
+            ${if (isBengali) "IMPORTANT: Write your entire response in natural, clear Bengali (বাংলা)." else ""}
             Provide concise, practical, actionable guidance with bullet points covering weak chapter recovery, backlog clearing, accuracy fixes, and next-step actions.
         """.trimIndent()
     }
 
     fun generateOfflineAdvice(
         snapshot: MentorAnalyticsSnapshot,
-        userQuestion: String
+        userQuestion: String,
+        isBengali: Boolean = false
     ): String {
+        if (isBengali) {
+            return generateBengaliOfflineAdvice(snapshot, userQuestion)
+        }
         val lines = mutableListOf<String>()
         lines += "Offline AI Mentor Analysis (Based on Your Real Local Database)"
         lines += ""
@@ -130,6 +139,71 @@ object OfflineMentorEngine {
         if (userQuestion.isNotBlank()) {
             lines += ""
             lines += "Note on your question (\"${userQuestion.take(60)}\"): Configure your Gemini API key in Profile → AI Mentor Settings when online for conversational deep-dives."
+        }
+
+        return lines.joinToString("\n")
+    }
+
+    private fun generateBengaliOfflineAdvice(
+        snapshot: MentorAnalyticsSnapshot,
+        userQuestion: String
+    ): String {
+        val lines = mutableListOf<String>()
+        lines += "অফলাইন AI মেন্টর বিশ্লেষণ (আপনার আসল লোকাল ডেটাবেস থেকে)"
+        lines += ""
+
+        if (snapshot.weakestChapters.isNotEmpty()) {
+            lines += "১. যেসব দুর্বল অধ্যায়ে এখনই মনোযোগ দরকার:"
+            snapshot.weakestChapters.take(3).forEach { ch ->
+                lines += "   • ${ch.nameBn} (${ch.subjectId}): ${ch.completionPercent}% সম্পন্ন, ${ch.questionsSolved}টি প্রশ্নে সঠিকতা ${"%.1f".format(ch.accuracyPercent)}%।"
+            }
+        } else {
+            lines += "১. দুর্বল অধ্যায়: সঠিক বিশ্লেষণের জন্য অধ্যায়ভিত্তিক প্র্যাকটিস বা MCQ লগ করা শুরু করুন।"
+        }
+        lines += ""
+
+        val dominantMistake = snapshot.mistakeCategoryCounts.maxByOrNull { it.value }
+        if (dominantMistake != null && dominantMistake.value > 0) {
+            val fix = when (dominantMistake.key) {
+                MistakeCategory.C -> "টাইমড MCQ শুরু করার আগে মূল কনসেপ্ট ও NCERT নোট আবার ভালোভাবে পড়ুন।"
+                MistakeCategory.F -> "প্রতিদিন ১৫ মিনিট ফর্মুলা ব্যাংক রিভিশন দিন এবং না দেখে সূত্র লিখুন।"
+                MistakeCategory.S -> "হিসাব করার গতি কিছুটা ধীর করে একক রূপান্তর (km/h ↔ m/s) যাচাই করুন।"
+                MistakeCategory.Q -> "উত্তর দেওয়ার আগে প্রশ্নের 'নয়', 'ভুল', বা একক-সংক্রান্ত শব্দগুলো ভালোভাবে লক্ষ্য করুন।"
+                MistakeCategory.M -> "D1/D3/D7 স্পেসড রিপিটেশন ও সংক্ষিপ্ত নোট দিয়ে নিয়মিত রিভিশন করুন।"
+            }
+            lines += "২. প্রধান ভুলের ধরন: ${dominantMistake.key.labelBn} (${dominantMistake.value} বার)। করণীয়: $fix"
+        } else {
+            lines += "২. ভুলের বিশ্লেষণ: এখনো কোনো ভুল লগ হয়নি। ভুল MCQ স্বয়ংক্রিয়ভাবে ভুলের খাতায় সেভ হবে।"
+        }
+        lines += ""
+
+        lines += "৩. রিভিশন ও ব্যাকলগ অবস্থা:"
+        if (snapshot.overdueRevisionsCount > 0 || snapshot.dueTodayRevisionsCount > 0) {
+            lines += "   • নতুন অধ্যায় শুরু করার আগে ${snapshot.overdueRevisionsCount}টি বকেয়া ও ${snapshot.dueTodayRevisionsCount}টি আজকের রিভিশন শেষ করুন।"
+        } else {
+            lines += "   • আজ আপনার রিভিশন কিউ পরিষ্কার আছে!"
+        }
+        if (snapshot.pendingGoalsCount > 0) {
+            lines += "   • আজ ${snapshot.pendingGoalsCount}টি টার্গেট বাকি আছে—সবচেয়ে ছোট টাস্কটি দিয়ে শুরু করুন।"
+        }
+        lines += ""
+
+        lines += "৪. মক টেস্ট ও সঠিকতার কৌশল:"
+        if (snapshot.mockTestCount == 0) {
+            lines += "   • গতি ও নেগেটিভ মার্কিং (-১/৩) যাচাই করতে একটি সাবজেক্ট বা CBT মক টেস্ট দিন।"
+        } else {
+            val acc = snapshot.overallAccuracyPercent
+            val pacingAdvice = when {
+                acc < 65f -> "সঠিকতা ${"%.1f".format(acc)}%। প্রতিটি ভুলে -০.৩৩ নম্বর কাটা যায়, তাই আন্দাজে উত্তর দেবেন না।"
+                acc < 80f -> "সঠিকতা ${"%.1f".format(acc)}%। ভুলের খাতা রিভিশন দিয়ে ৮৫%+ এ নেওয়ার চেষ্টা করুন।"
+                else -> "চমৎকার সঠিকতা (${"%.1f".format(acc)}%)! এখন ১০০ প্রশ্নের গতি ও স্ট্যামিনা বাড়ান।"
+            }
+            lines += "   • $pacingAdvice (গড় মক নেট স্কোর: ${"%.2f".format(snapshot.averageMockNetScore)})"
+        }
+
+        if (userQuestion.isNotBlank()) {
+            lines += ""
+            lines += "টিপস: অনলাইনে গভীর পরামর্শের জন্য প্রোফাইল → Gemini API Key সেট করতে পারেন।"
         }
 
         return lines.joinToString("\n")

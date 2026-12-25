@@ -93,7 +93,7 @@ fun FormulaNotesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp),
-                placeholder = { Text("Search formulas, Bengali notes, keywords...") },
+                placeholder = { Text(strings.tr("Search formulas, Bengali notes, keywords...", "সূত্র, বাংলা নোটস বা কীওয়ার্ড খুঁজুন...")) },
                 leadingIcon = { Icon(Icons.Default.Search, null) },
                 singleLine = true
             )
@@ -106,14 +106,14 @@ fun FormulaNotesScreen(
                     FilterChip(
                         selected = selectedCategory == null && !bookmarkedOnly,
                         onClick = { selectedCategory = null; bookmarkedOnly = false },
-                        label = { Text("All") }
+                        label = { Text(strings.tr("All", "সব")) }
                     )
                 }
                 item {
                     FilterChip(
                         selected = bookmarkedOnly,
                         onClick = { bookmarkedOnly = !bookmarkedOnly },
-                        label = { Text("Bookmarked") }
+                        label = { Text(strings.tr("Bookmarked", "বুকমার্ক")) }
                     )
                 }
                 items(NoteCategory.entries) { cat ->
