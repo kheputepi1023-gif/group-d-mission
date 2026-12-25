@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Group D Mission</string>
+    <string name="app_subtitle">Smart RRB Exam Preparation Tracker</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_revision">Revision</string>
+    <string name="nav_profile">Profile</string>
+</resources>
