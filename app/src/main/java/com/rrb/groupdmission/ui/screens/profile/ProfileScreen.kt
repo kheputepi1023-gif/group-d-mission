@@ -20,7 +20,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import com.rrb.groupdmission.ui.components.ColorIconBadge
+import com.rrb.groupdmission.ui.components.GradientHeroCard
+import com.rrb.groupdmission.ui.theme.CyanVivid
+import com.rrb.groupdmission.ui.theme.DeepBlue
+import com.rrb.groupdmission.ui.theme.IndigoVivid
+import com.rrb.groupdmission.ui.theme.OrangeVivid
+import com.rrb.groupdmission.ui.theme.TealVivid
+import com.rrb.groupdmission.ui.theme.VioletVivid
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.Key
@@ -148,36 +162,53 @@ fun ProfileScreen(
                 Text(strings.profileSettingsTitle, style = MaterialTheme.typography.headlineMedium)
             }
 
-            // Profile Card
+            // Colorful Gradient Profile Hero Card
             item {
-                AppCard(onClick = { showProfileDialog = true }) {
+                val initial = prefs.userName.firstOrNull()?.uppercaseChar()?.toString() ?: "A"
+                GradientHeroCard(
+                    gradientColors = listOf(IndigoVivid, VioletVivid, DeepBlue),
+                    onClick = { showProfileDialog = true }
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Person, null, tint = EmeraldPrimary)
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                            Box(
+                                modifier = Modifier
+                                    .size(52.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(alpha = 0.2f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = initial,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White
+                                )
+                            }
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
-                                Text(prefs.userName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text(prefs.userName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = Color.White)
                                 Text(
-                                    text = "${prefs.examTarget} • Category: ${prefs.category.name} • ${prefs.gender.name}",
+                                    text = "${prefs.examTarget} • ${prefs.category.name} • ${prefs.gender.name}",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = Color.White.copy(alpha = 0.9f)
                                 )
                             }
                         }
-                        StatusPill(text = strings.tr("Edit", "এডিট"), color = SubtleBlue)
+                        StatusPill(text = strings.tr("Edit", "এডিট"), color = Color.White)
                     }
                 }
             }
 
             // Dedicated Modules: AI Study Mentor & PET Fitness Tracker
             item {
-                AppCard(onClick = onOpenAiMentor) {
+                AppCard(accentColor = VioletVivid, onClick = onOpenAiMentor) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.AutoAwesome, null, tint = EmeraldPrimary)
+                        ColorIconBadge(Icons.Default.AutoAwesome, listOf(VioletVivid, IndigoVivid))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(strings.aiMentorTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -194,9 +225,9 @@ fun ProfileScreen(
                 }
             }
             item {
-                AppCard(onClick = onOpenPetTracker) {
+                AppCard(accentColor = CyanVivid, onClick = onOpenPetTracker) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.DirectionsRun, null, tint = SubtleBlue)
+                        ColorIconBadge(Icons.Default.DirectionsRun, listOf(CyanVivid, TealVivid))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(strings.petTrackerTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -236,14 +267,14 @@ fun ProfileScreen(
 
             // Gemini API Key
             item {
-                AppCard(onClick = { showGeminiKeyDialog = true }) {
+                AppCard(accentColor = EmeraldPrimary, onClick = { showGeminiKeyDialog = true }) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Default.Key, null, tint = EmeraldPrimary)
+                            ColorIconBadge(Icons.Default.Key, listOf(EmeraldPrimary, TealVivid))
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(strings.tr("Gemini API Key (AI Mentor)", "Gemini API Key (AI মেন্টর)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -272,10 +303,10 @@ fun ProfileScreen(
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
                 } else true
 
-                AppCard {
+                AppCard(accentColor = SubtleBlue) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Notifications, null, tint = SubtleBlue)
-                        Spacer(modifier = Modifier.width(8.dp))
+                        ColorIconBadge(Icons.Default.Notifications, listOf(SubtleBlue, IndigoVivid), size = 38.dp, iconSize = 20.dp)
+                        Spacer(modifier = Modifier.width(10.dp))
                         Text(strings.tr("Notifications & WorkManager Alerts", "নোটিফিকেশন ও রিমাইন্ডার"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.height(6.dp))
@@ -326,10 +357,10 @@ fun ProfileScreen(
 
             // Data Backup & Restore
             item {
-                AppCard {
+                AppCard(accentColor = OrangeVivid) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Backup, null, tint = EmeraldPrimary)
-                        Spacer(modifier = Modifier.width(8.dp))
+                        ColorIconBadge(Icons.Default.Backup, listOf(OrangeVivid, IndigoVivid), size = 38.dp, iconSize = 20.dp)
+                        Spacer(modifier = Modifier.width(10.dp))
                         Text(strings.tr("Data Backup, Restore & CSV Export", "ডেটা ব্যাকআপ, রিস্টোর ও CSV এক্সপোর্ট"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.height(8.dp))

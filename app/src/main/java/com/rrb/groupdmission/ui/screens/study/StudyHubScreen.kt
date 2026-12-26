@@ -19,22 +19,30 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.rrb.groupdmission.ui.components.AppCard
-import com.rrb.groupdmission.ui.components.StatusPill
+import com.rrb.groupdmission.ui.components.EdTechGridCard
+import com.rrb.groupdmission.ui.components.GradientActionButton
+import com.rrb.groupdmission.ui.components.GradientHeroCard
+import com.rrb.groupdmission.ui.components.SectionHeader
 import com.rrb.groupdmission.ui.i18n.LocalAppStrings
+import com.rrb.groupdmission.ui.theme.AmberWarning
+import com.rrb.groupdmission.ui.theme.CyanVivid
+import com.rrb.groupdmission.ui.theme.DeepBlue
+import com.rrb.groupdmission.ui.theme.EmeraldDark
 import com.rrb.groupdmission.ui.theme.EmeraldPrimary
+import com.rrb.groupdmission.ui.theme.IndigoVivid
+import com.rrb.groupdmission.ui.theme.OrangeVivid
+import com.rrb.groupdmission.ui.theme.RoseVivid
 import com.rrb.groupdmission.ui.theme.SubtleBlue
+import com.rrb.groupdmission.ui.theme.TealVivid
+import com.rrb.groupdmission.ui.theme.VioletVivid
 import com.rrb.groupdmission.ui.viewmodel.StudyUiState
 
 @Composable
@@ -52,11 +60,12 @@ fun StudyHubScreen(
     val totalChapters = state.chapters.size
     val completedChapters = state.chapters.count { it.completionPercent >= 90 }
     val pendingGoals = state.goals.count { !it.isCompleted }
+    val avgProgress = state.chapters.map { it.completionPercent }.average().takeIf { !it.isNaN() }?.toInt() ?: 0
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
             Text(
@@ -73,11 +82,13 @@ fun StudyHubScreen(
             )
         }
 
-        // Quick Study Timer Bar
+        // Gradient Live Study Timer Hero
         item {
             val mins = state.timerElapsedSeconds / 60
             val secs = state.timerElapsedSeconds % 60
-            AppCard {
+            GradientHeroCard(
+                gradientColors = listOf(EmeraldDark, TealVivid, DeepBlue)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -86,25 +97,35 @@ fun StudyHubScreen(
                     Column {
                         Text(
                             text = strings.tr("Quick Study Timer", "কুইক স্টাডি টাইমার"),
-                            style = MaterialTheme.typography.titleMedium
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White.copy(alpha = 0.9f)
                         )
                         Text(
-                            text = "%02d:%02d • %s".format(mins, secs, state.timerSubjectId),
+                            text = "%02d:%02d".format(mins, secs),
                             style = MaterialTheme.typography.headlineMedium,
-                            color = EmeraldPrimary
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = state.timerSubjectId,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color.White.copy(alpha = 0.85f)
                         )
                     }
-                    Row {
-                        IconButton(onClick = onToggleTimer) {
-                            Icon(
-                                imageVector = if (state.timerRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                contentDescription = "Start/Pause"
-                            )
-                        }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        GradientActionButton(
+                            text = if (state.timerRunning) strings.tr("Pause", "বিরতি") else strings.tr("Start", "শুরু"),
+                            icon = if (state.timerRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            gradientColors = listOf(IndigoVivid, VioletVivid),
+                            onClick = onToggleTimer
+                        )
                         if (state.timerElapsedSeconds > 0) {
-                            IconButton(onClick = onStopAndSaveTimer) {
-                                Icon(Icons.Default.Stop, contentDescription = "Stop & Save")
-                            }
+                            GradientActionButton(
+                                text = strings.save,
+                                icon = Icons.Default.Stop,
+                                gradientColors = listOf(OrangeVivid, RoseVivid),
+                                onClick = onStopAndSaveTimer
+                            )
                         }
                     }
                 }
@@ -112,94 +133,71 @@ fun StudyHubScreen(
         }
 
         item {
-            HubNavCard(
-                icon = Icons.Default.MenuBook,
-                title = strings.syllabusTitle,
-                subtitle = strings.tr(
-                    "4 Subjects • $totalChapters official & custom chapters with strict completion checks",
-                    "৪টি বিষয় • $totalChapters টি অফিসিয়াল ও কাস্টম অধ্যায়"
-                ),
-                badge = "${state.chapters.map { it.completionPercent }.average().takeIf { !it.isNaN() }?.toInt() ?: 0}%",
-                onClick = onOpenSyllabus
-            )
+            SectionHeader(title = strings.tr("Study Modules", "পড়াশোনার মডিউল"))
         }
-        item {
-            HubNavCard(
-                icon = Icons.Default.CalendarMonth,
-                title = strings.plannerTitle,
-                subtitle = strings.tr(
-                    "Daily/Weekly/Monthly targets, Morning/Evening/Night shifts, Calendar & Productivity",
-                    "দৈনিক/সাপ্তাহিক/মাসিক টার্গেট, সকাল/বিকেল/রাত শিফট ও ক্যালেন্ডার"
-                ),
-                badge = "$pendingGoals ${strings.tr("open", "বাকি")}",
-                onClick = onOpenPlanner
-            )
-        }
-        item {
-            HubNavCard(
-                icon = Icons.Default.Calculate,
-                title = strings.mathTrackerTitle,
-                subtitle = strings.tr(
-                    "26 chapters • Accuracy, avg solving time, formula revision & PYQ progress",
-                    "২৬টি অধ্যায় • সঠিকতা, গড় সময়, সূত্র রিভিশন ও PYQ অগ্রগতি"
-                ),
-                badge = "${state.chapters.count { it.subjectId == "MATHEMATICS" }} ${strings.tr("ch", "অধ্যায়")}",
-                onClick = onOpenMathTracker
-            )
-        }
-        item {
-            HubNavCard(
-                icon = Icons.Default.Psychology,
-                title = strings.reasoningTrackerTitle,
-                subtitle = strings.tr(
-                    "20 chapters • Chapter-wise statistics & practice history",
-                    "২০টি অধ্যায় • অধ্যায়ভিত্তিক পরিসংখ্যান ও অনুশীলনের ইতিহাস"
-                ),
-                badge = "${state.chapters.count { it.subjectId == "REASONING" }} ${strings.tr("ch", "অধ্যায়")}",
-                onClick = onOpenReasoningTracker
-            )
-        }
-        item {
-            HubNavCard(
-                icon = Icons.Default.Functions,
-                title = strings.formulaBankTitle,
-                subtitle = strings.tr(
-                    "7 searchable sections • Bookmarks, math symbols & Bengali notes",
-                    "৭টি সার্চযোগ্য বিভাগ • বুকমার্ক, গাণিতিক চিহ্ন ও বাংলা নোটস"
-                ),
-                badge = "${state.notes.size} ${strings.tr("notes", "নোটস")}",
-                onClick = onOpenFormulaBank
-            )
-        }
-    }
-}
 
-@Composable
-private fun HubNavCard(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    badge: String,
-    onClick: () -> Unit
-) {
-    AppCard(onClick = onClick) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // 2-Column Colorful Grid
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    EdTechGridCard(
+                        title = strings.syllabusTitle,
+                        subtitle = strings.tr("$totalChapters chapters & progress", "$totalChapters টি অধ্যায় ও নোটস"),
+                        badgeText = "$avgProgress%",
+                        icon = Icons.Default.MenuBook,
+                        gradientColors = listOf(IndigoVivid, DeepBlue),
+                        onClick = onOpenSyllabus,
+                        modifier = Modifier.weight(1f)
+                    )
+                    EdTechGridCard(
+                        title = strings.plannerTitle,
+                        subtitle = strings.tr("Shifts, goals & calendar", "শিফট রুটিন ও ক্যালেন্ডার"),
+                        badgeText = "$pendingGoals ${strings.tr("open", "বাকি")}",
+                        icon = Icons.Default.CalendarMonth,
+                        gradientColors = listOf(EmeraldPrimary, TealVivid),
+                        onClick = onOpenPlanner,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    EdTechGridCard(
+                        title = strings.mathTrackerTitle,
+                        subtitle = strings.tr("26 chapters & speed", "২৬টি অধ্যায় ও সূত্র"),
+                        badgeText = "${state.chapters.count { it.subjectId == "MATHEMATICS" }} ${strings.tr("ch", "অধ্যায়")}",
+                        icon = Icons.Default.Calculate,
+                        gradientColors = listOf(CyanVivid, SubtleBlue),
+                        onClick = onOpenMathTracker,
+                        modifier = Modifier.weight(1f)
+                    )
+                    EdTechGridCard(
+                        title = strings.reasoningTrackerTitle,
+                        subtitle = strings.tr("20 chapters & drills", "২০টি অধ্যায় ও পরিসংখ্যান"),
+                        badgeText = "${state.chapters.count { it.subjectId == "REASONING" }} ${strings.tr("ch", "অধ্যায়")}",
+                        icon = Icons.Default.Psychology,
+                        gradientColors = listOf(VioletVivid, RoseVivid),
+                        onClick = onOpenReasoningTracker,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                EdTechGridCard(
+                    title = strings.formulaBankTitle,
+                    subtitle = strings.tr(
+                        "7 searchable sections • Bookmarks, math symbols & Bengali notes",
+                        "৭টি সার্চযোগ্য বিভাগ • বুকমার্ক, গাণিতিক চিহ্ন ও বাংলা নোটস"
+                    ),
+                    badgeText = "${state.notes.size} ${strings.tr("notes", "নোটস")}",
+                    icon = Icons.Default.Functions,
+                    gradientColors = listOf(AmberWarning, OrangeVivid),
+                    onClick = onOpenFormulaBank,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
-            Spacer(modifier = Modifier.width(8.dp))
-            StatusPill(text = badge, color = SubtleBlue)
         }
     }
 }

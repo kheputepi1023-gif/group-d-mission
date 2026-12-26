@@ -19,6 +19,10 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.EventAvailable
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Warning
+import com.rrb.groupdmission.ui.components.ColorIconBadge
+import com.rrb.groupdmission.ui.theme.RoseVivid
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -117,18 +121,21 @@ fun RevisionHubScreen(
                         label = strings.tr("Overdue", "বকেয়া"),
                         value = "${state.overdueRevisions.size}",
                         accent = CoralError,
+                        icon = Icons.Default.Warning,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
                         label = strings.tr("Due Today", "আজকের"),
                         value = "${state.dueTodayRevisions.size}",
                         accent = AmberWarning,
+                        icon = Icons.Default.Schedule,
                         modifier = Modifier.weight(1f)
                     )
                     StatMetricTile(
                         label = strings.tr("Upcoming", "আসন্ন"),
                         value = "${state.upcomingRevisions.size}",
                         accent = SubtleBlue,
+                        icon = Icons.Default.EventAvailable,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -136,14 +143,17 @@ fun RevisionHubScreen(
 
             // Smart Mistake Book Entry Card
             item {
-                AppCard(onClick = onOpenMistakeBook) {
+                AppCard(accentColor = RoseVivid, onClick = onOpenMistakeBook) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Default.ErrorOutline, contentDescription = null, tint = CoralError)
+                            ColorIconBadge(
+                                icon = Icons.Default.ErrorOutline,
+                                gradientColors = listOf(RoseVivid, CoralError)
+                            )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(strings.mistakeBookTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

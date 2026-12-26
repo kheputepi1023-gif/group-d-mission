@@ -34,17 +34,22 @@ fun CircularProgressRing(
     percent: Int,
     modifier: Modifier = Modifier,
     size: Dp = 104.dp,
-    strokeWidth: Dp = 10.dp
+    strokeWidth: Dp = 10.dp,
+    arcColors: List<Color>? = null,
+    trackColor: Color? = null,
+    textColor: Color? = null
 ) {
     val clamped = percent.coerceIn(0, 100)
     val animatedSweep by animateFloatAsState(
         targetValue = (clamped / 100f) * 360f,
-        animationSpec = tween(durationMillis = 600),
+        animationSpec = tween(durationMillis = 650),
         label = "ring_sweep"
     )
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
-    val track = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+    val resolvedColors = arcColors ?: listOf(primary, secondary, primary)
+    val track = trackColor ?: MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+    val resolvedText = textColor ?: MaterialTheme.colorScheme.onSurface
 
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -62,7 +67,7 @@ fun CircularProgressRing(
                 style = Stroke(width = strokePx, cap = StrokeCap.Round)
             )
             drawArc(
-                brush = Brush.sweepGradient(listOf(primary, secondary, primary)),
+                brush = Brush.sweepGradient(resolvedColors),
                 startAngle = -90f,
                 sweepAngle = animatedSweep,
                 useCenter = false,
@@ -75,8 +80,8 @@ fun CircularProgressRing(
             Text(
                 text = "$clamped%",
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                fontWeight = FontWeight.ExtraBold,
+                color = resolvedText
             )
         }
     }
